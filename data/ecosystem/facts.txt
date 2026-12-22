@@ -1,0 +1,9 @@
+Geely Holding is Volvo Car's majority owner; Geely Auto is part of the Geely group.
+Volvo Group (trucks, construction equipment) and Volvo Car are separate companies.
+ABB sold its power grids business, including power transformers and HVDC, to Hitachi (now Hitachi Energy).
+Siemens Energy is a separate company from Siemens.
+SKF spun off its automotive business as SKF Vertevo, listed on 1 December 2026.
+Electrolux and Electrolux Professional are separate companies.
+Samsung owns FlaktGroup.
+Volkswagen is the majority owner of Traton (Scania, MAN).
+Trailer orders are not Class 8 truck orders. Trailer data reads mainly to VBG; use Class 8 order data for Volvo and Traton.
