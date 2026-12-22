@@ -16,7 +16,14 @@ COVERAGE_CSV = ROOT / "data" / "universe_workbook" / "coverage.csv"      # not s
 
 
 def load_env():
-    return dict(os.environ)
+    """Environment with pasted-secret slips removed: spaces, quotes, and a missing https:// on the URL."""
+    env = {k: v.strip().strip("\"'").strip() for k, v in os.environ.items()}
+    url = env.get("SUPABASE_URL", "").rstrip("/")
+    if url and not url.startswith("http"):
+        url = "https://" + url
+    if url:
+        env["SUPABASE_URL"] = url
+    return env
 
 
 def fetch_all(env, table, select):
