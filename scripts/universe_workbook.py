@@ -16,13 +16,17 @@ COVERAGE_CSV = ROOT / "data" / "universe_workbook" / "coverage.csv"      # not s
 
 
 def load_env():
-    """Environment with pasted-secret slips removed: spaces, quotes, and a missing https:// on the URL."""
-    env = {k: v.strip().strip("\"'").strip() for k, v in os.environ.items()}
-    url = env.get("SUPABASE_URL", "").rstrip("/")
-    if url and not url.startswith("http"):
-        url = "https://" + url
-    if url:
-        env["SUPABASE_URL"] = url
+    """Environment with pasted-secret slips removed: spaces, quotes, a pasted "NAME=" prefix, a missing https://."""
+    env = dict(os.environ)
+    for k in ("SUPABASE_URL", "SUPABASE_SECRET_KEY", "ANTHROPIC_API_KEY"):
+        v = env.get(k, "").strip().strip("\"'").strip()
+        if v.startswith(k + "="):
+            v = v[len(k) + 1:].strip().strip("\"'").strip()
+        if k == "SUPABASE_URL" and v and not v.startswith("http"):
+            v = "https://" + v
+        if v:
+            env[k] = v.rstrip("/") if k == "SUPABASE_URL" else v
+            os.environ[k] = env[k]          # the Anthropic client reads the key straight from the environment
     return env
 
 
